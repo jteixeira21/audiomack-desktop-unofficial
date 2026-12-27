@@ -1,0 +1,8 @@
+# Build output and downloaded libraries (built on each PC by install.ps1)
+*.exe
+*.dll
+*.ico
+*.zip
+*.nupkg
+bin/
+obj/

@@ -1,8 +1,9 @@
-# Audiomack Lite installer (unofficial). Builds a small WebView2 app for audiomack.com.
-# Run via Install.bat, or:  irm https://raw.githubusercontent.com/jteixeira21/audiomack-lite/main/install.ps1 | iex
+# Unofficial Audiomack Desktop App installer. Not affiliated with Audiomack.
+# Builds a small WebView2 window for the public audiomack.com website.
+# Run via Install.bat, or:  irm https://raw.githubusercontent.com/jteixeira21/audiomack-desktop-unofficial/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
 try {
-    Write-Host "Installing Audiomack Lite..." -ForegroundColor Cyan
+    Write-Host "Installing the unofficial Audiomack desktop app..." -ForegroundColor Cyan
     $root = Join-Path $env:LOCALAPPDATA 'AudiomackLite'
     $app  = Join-Path $root 'app'
     $tmp  = Join-Path $env:TEMP ('amk_' + [guid]::NewGuid().ToString('N'))
@@ -67,7 +68,7 @@ try {
     if ($localSrc -and (Test-Path $localSrc)) {
         $code = Get-Content -LiteralPath $localSrc -Raw
     } else {
-        $code = $wc.DownloadString('https://raw.githubusercontent.com/jteixeira21/audiomack-lite/main/src/Audiomack.cs')
+        $code = $wc.DownloadString('https://raw.githubusercontent.com/jteixeira21/audiomack-desktop-unofficial/main/src/Audiomack.cs')
     }
     Set-Content -LiteralPath $src -Value $code -Encoding UTF8
     $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -89,7 +90,7 @@ try {
         $s.TargetPath = $exe
         $s.WorkingDirectory = $app
         $s.IconLocation = "$exe,0"
-        $s.Description = 'Audiomack'
+        $s.Description = 'Audiomack (unofficial desktop app)'
         $s.Save()
     }
     Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
